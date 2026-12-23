@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hungarian fuel prices",
+        "description": "Hungarian average prices from the weekly bulletin of the European Commission, monthly accounting prices from the tax authority (NAV).",
+        "data": {
+          "tank": "Tank size",
+          "countries": "Countries to compare with"
+        },
+        "data_description": {
+          "tank": "Used for the price of a full tank.",
+          "countries": "The neighbouring EU countries by default."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "tank": "Tank size",
+          "countries": "Countries to compare with"
+        },
+        "data_description": {
+          "tank": "Used for the price of a full tank.",
+          "countries": "The neighbouring EU countries by default."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "benzin": {
+        "name": "Petrol 95"
+      },
+      "gazolaj": {
+        "name": "Diesel"
+      },
+      "lpg": {
+        "name": "LPG"
+      },
+      "nav_benzin": {
+        "name": "NAV price petrol 95"
+      },
+      "nav_gazolaj": {
+        "name": "NAV price diesel"
+      },
+      "nav_lpg": {
+        "name": "NAV price LPG"
+      }
+    }
+  }
+}

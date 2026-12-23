@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Üzemanyagár",
+        "description": "A magyar átlagárak az Európai Bizottság heti közleményéből, a havi elszámolási árak a NAV-tól.",
+        "data": {
+          "tank": "Tank mérete",
+          "countries": "Összehasonlítás ezekkel az országokkal"
+        },
+        "data_description": {
+          "tank": "Ebből számolja, mennyibe kerül egy teletankolás.",
+          "countries": "Alapból a szomszédos uniós országok."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "data": {
+          "tank": "Tank mérete",
+          "countries": "Összehasonlítás ezekkel az országokkal"
+        },
+        "data_description": {
+          "tank": "Ebből számolja, mennyibe kerül egy teletankolás.",
+          "countries": "Alapból a szomszédos uniós országok."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "benzin": {
+        "name": "95-ös benzin"
+      },
+      "gazolaj": {
+        "name": "Gázolaj"
+      },
+      "lpg": {
+        "name": "LPG"
+      },
+      "nav_benzin": {
+        "name": "NAV-ár 95-ös benzin"
+      },
+      "nav_gazolaj": {
+        "name": "NAV-ár gázolaj"
+      },
+      "nav_lpg": {
+        "name": "NAV-ár LPG"
+      }
+    }
+  }
+}
