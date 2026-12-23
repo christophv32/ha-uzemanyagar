@@ -39,6 +39,8 @@ HACS nélkül: másold a `custom_components/uzemanyagar` mappát a `config/custo
 
 Irányítópult → szerkesztés → **Kártya hozzáadása → Üzemanyagár**. Az ártotem soraira koppintva válthatsz a benzin, a gázolaj és az LPG között.
 
+> **Nem látod a kártyát?** Előbb az integrációt kell hozzáadni a **Beállítások → Eszközök és szolgáltatások** alatt, a HACS csak letölti. Utána frissítsd az oldalt, telefonon zárd be és nyisd meg az alkalmazást. A kártya magától bekerül a **Beállítások → Irányítópultok → ⋮ → Erőforrások** közé. Ha az erőforrásaidat YAML-ban vezeted, neked kell felvenned: `/uzemanyagar/uzemanyagar-card.js`, típusa `module`.
+
 ```yaml
 type: custom:uzemanyagar-card
 title: Üzemanyagár
