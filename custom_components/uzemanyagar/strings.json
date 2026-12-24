@@ -19,9 +19,23 @@
     }
   },
   "options": {
+    "error": {
+      "name_missing": "Give the car a name.",
+      "name_taken": "There is already a car with this name."
+    },
     "step": {
       "init": {
         "title": "Settings",
+        "description": "You can add several cars, each gets its own sensor with the price of a full tank.",
+        "menu_options": {
+          "settings": "Tank size and countries",
+          "add_car": "Add a car",
+          "edit_car": "Change a car",
+          "remove_car": "Remove a car"
+        }
+      },
+      "settings": {
+        "title": "Tank size and countries",
         "data": {
           "tank": "Tank size",
           "countries": "Countries to compare with"
@@ -29,6 +43,40 @@
         "data_description": {
           "tank": "Used for the price of a full tank.",
           "countries": "The neighbouring EU countries by default."
+        }
+      },
+      "add_car": {
+        "title": "Add a car",
+        "data": {
+          "name": "Name",
+          "fuel": "Fuel",
+          "tank": "Tank size"
+        },
+        "data_description": {
+          "name": "Shown on the card, for example: Golf."
+        }
+      },
+      "edit_car": {
+        "title": "Change a car",
+        "data": {
+          "cars": "Which car?"
+        }
+      },
+      "car": {
+        "title": "Change a car",
+        "data": {
+          "name": "Name",
+          "fuel": "Fuel",
+          "tank": "Tank size"
+        },
+        "data_description": {
+          "name": "Shown on the card, for example: Golf."
+        }
+      },
+      "remove_car": {
+        "title": "Remove a car",
+        "data": {
+          "cars": "Which cars should be removed?"
         }
       }
     }
@@ -52,6 +100,18 @@
       },
       "nav_lpg": {
         "name": "NAV price LPG"
+      },
+      "auto": {
+        "name": "Full tank"
+      }
+    }
+  },
+  "selector": {
+    "fuel": {
+      "options": {
+        "benzin": "Petrol 95",
+        "gazolaj": "Diesel",
+        "lpg": "LPG"
       }
     }
   }

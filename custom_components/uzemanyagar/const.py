@@ -2,9 +2,11 @@
 from datetime import timedelta
 
 DOMAIN = "uzemanyagar"
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
+CONF_CARS = "cars"
 CONF_COUNTRIES = "countries"
+CONF_FUEL = "fuel"
 CONF_TANK = "tank"
 DEFAULT_TANK = 50
 UPDATE_INTERVAL = timedelta(hours=6)
