@@ -19,9 +19,23 @@
     }
   },
   "options": {
+    "error": {
+      "name_missing": "Adj nevet az autónak.",
+      "name_taken": "Ilyen nevű autó már van."
+    },
     "step": {
       "init": {
         "title": "Beállítások",
+        "description": "Több autót is felvehetsz, mindegyik saját szenzort kap a teletankolás árával.",
+        "menu_options": {
+          "settings": "Tankméret és országok",
+          "add_car": "Autó hozzáadása",
+          "edit_car": "Autó módosítása",
+          "remove_car": "Autó törlése"
+        }
+      },
+      "settings": {
+        "title": "Tankméret és országok",
         "data": {
           "tank": "Tank mérete",
           "countries": "Összehasonlítás ezekkel az országokkal"
@@ -29,6 +43,40 @@
         "data_description": {
           "tank": "Ebből számolja, mennyibe kerül egy teletankolás.",
           "countries": "Alapból a szomszédos uniós országok."
+        }
+      },
+      "add_car": {
+        "title": "Autó hozzáadása",
+        "data": {
+          "name": "Név",
+          "fuel": "Üzemanyag",
+          "tank": "Tank mérete"
+        },
+        "data_description": {
+          "name": "Így jelenik meg a kártyán, például: Golf."
+        }
+      },
+      "edit_car": {
+        "title": "Autó módosítása",
+        "data": {
+          "cars": "Melyik autó?"
+        }
+      },
+      "car": {
+        "title": "Autó módosítása",
+        "data": {
+          "name": "Név",
+          "fuel": "Üzemanyag",
+          "tank": "Tank mérete"
+        },
+        "data_description": {
+          "name": "Így jelenik meg a kártyán, például: Golf."
+        }
+      },
+      "remove_car": {
+        "title": "Autó törlése",
+        "data": {
+          "cars": "Melyik autókat töröljem?"
         }
       }
     }
@@ -52,6 +100,18 @@
       },
       "nav_lpg": {
         "name": "NAV-ár LPG"
+      },
+      "auto": {
+        "name": "Teletankolás"
+      }
+    }
+  },
+  "selector": {
+    "fuel": {
+      "options": {
+        "benzin": "95-ös benzin",
+        "gazolaj": "Gázolaj",
+        "lpg": "LPG"
       }
     }
   }
