@@ -15,6 +15,7 @@ A **benzin, a gázolaj és az LPG** magyar átlagára a Home Assistantben, a het
 ## Mit mutat?
 
 - **Országos átlagár** literenként, a heti változással, és hogy **mennyibe kerül egy teletankolás** a te tankoddal.
+- **Több autó**: mindegyik a saját nevével, üzemanyagával és tankméretével, külön szenzorral.
 - **Hol olcsóbb?** Magyarország és a szomszédok ára forintban, országok szabadon választhatók.
 - **NAV-ár**: az e havi elszámolási ár, és amint megjelenik, **a jövő havi is, a változással**.
 - Havi grafikon az elmúlt egy évről.
@@ -35,6 +36,12 @@ HACS nélkül: másold a `custom_components/uzemanyagar` mappát a `config/custo
 
 <img src="images/beallitas.png" alt="Tankméret és országok beállítása" width="420">
 
+## Több autó
+
+**Beállítások → Eszközök és szolgáltatások → Üzemanyagár → Beállítás** (fogaskerék) → **Autó hozzáadása**. Add meg a nevét, az üzemanyagát és a tankja méretét. Ugyanitt módosíthatod és törölheted is.
+
+Minden autó külön szenzort kap a teletankolás árával. A kártyán egymás alatt látszanak, az egy közös tankmérettel számolt ár helyett. Ha nem veszel fel autót, minden marad a régiben.
+
 ## Kártya
 
 Irányítópult → szerkesztés → **Kártya hozzáadása → Üzemanyagár**. Az ártotem soraira koppintva válthatsz a benzin, a gázolaj és az LPG között.
@@ -46,6 +53,7 @@ type: custom:uzemanyagar-card
 title: Üzemanyagár
 fuel: benzin        # benzin | gazolaj | lpg – ez legyen kiemelve
 lpg: true           # LPG is látszódjon
+cars: true          # a felvett autók teletankolása
 nav: true           # NAV-ár és a jövő havi változás
 countries: true     # országok összehasonlítása
 chart: true         # havi grafikon
@@ -84,6 +92,7 @@ conditions:
 | Entitás | Tartalom |
 | --- | --- |
 | 95-ös benzin, Gázolaj, LPG | heti országos átlagár (Ft/l), attribútumban a változás, a teletankolás ára és az országok |
+| a felvett autók, a saját nevükön | a teletankolás ára (Ft), attribútumban az `uzemanyag`, a `tank` és a `literar` |
 | NAV-ár 95-ös benzin, gázolaj, LPG | az e havi elszámolási ár, attribútumban a jövő havi (`kovetkezo`) és a változás |
 
 ## Miért tér el a két ár?
