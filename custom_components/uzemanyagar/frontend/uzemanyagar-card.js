@@ -15,33 +15,36 @@ class UzemanyagarCard extends HTMLElement {
   static getStubConfig() { return {}; }
 
   static getConfigForm() {
-    const labels = { title: "Cím", fuel: "Kiemelt üzemanyag", lpg: "LPG is", countries: "Szomszédos országok", chart: "Havi grafikon", nav: "NAV-ár és a jövő havi változás" };
+    const labels = { title: "Cím", fuel: "Kiemelt üzemanyag", lpg: "LPG is", cars: "Autók", countries: "Szomszédos országok", chart: "Havi grafikon", nav: "NAV-ár és a jövő havi változás" };
     return {
       schema: [
         { name: "title", selector: { text: {} } },
         { name: "fuel", selector: { select: { mode: "dropdown", options: Object.entries(FUEL).map(([value, f]) => ({ value, label: f[1] })) } } },
-        { type: "grid", name: "", schema: ["lpg", "nav", "countries", "chart"].map((name) => ({ name, default: true, selector: { boolean: {} } })) },
+        { type: "grid", name: "", schema: ["lpg", "cars", "nav", "countries", "chart"].map((name) => ({ name, default: true, selector: { boolean: {} } })) },
       ],
       computeLabel: (s) => labels[s.name],
     };
   }
 
-  setConfig(config) { this._config = { title: "Üzemanyagár", fuel: "benzin", lpg: true, countries: true, chart: true, nav: true, ...config }; this._sel = this._config.fuel; this._key = ""; if (this._hass) this.hass = this._hass; }
+  setConfig(config) { this._config = { title: "Üzemanyagár", fuel: "benzin", lpg: true, cars: true, countries: true, chart: true, nav: true, ...config }; this._sel = this._config.fuel; this._key = ""; if (this._hass) this.hass = this._hass; }
   getCardSize() { return 6; }
 
   set hass(hass) {
     this._hass = hass;
-    const data = {}; const stamps = [];
+    const data = {}; const stamps = []; const cars = [];
     for (const e of Object.values(hass.entities || {})) {
       const s = e.platform === PLATFORM && hass.states[e.entity_id];
-      if (s) { data[e.translation_key] = { ...s.attributes, v: Number(s.state) }; stamps.push(s.last_updated); }
+      if (!s) continue;
+      stamps.push(s.last_updated);
+      const item = { ...s.attributes, v: Number(s.state) };
+      if (e.translation_key === "auto") cars.push(item); else data[e.translation_key] = item;
     }
     const key = JSON.stringify([stamps, this._sel, this._config]);
     if (key === this._key) return;
-    this._key = key; this._render(data);
+    this._key = key; this._render(data, this._config.cars ? cars : []);
   }
 
-  _render(data) {
+  _render(data, cars) {
     const root = this.shadowRoot || this.attachShadow({ mode: "open" });
     const fuels = Object.keys(FUEL).filter((f) => data[f] && (f !== "lpg" || this._config.lpg));
     if (!fuels.length) { root.innerHTML = `<style>${CSS}</style><ha-card><div class="none">Az Üzemanyagár integráció nincs beállítva.</div></ha-card>`; return; }
@@ -52,8 +55,9 @@ class UzemanyagarCard extends HTMLElement {
         <div class="totem"><div class="cap">${ICON}<span>Ft/l</span></div>${fuels.map((f) => `<button class="p ${f === this._sel ? "sel" : ""}" data-f="${f}" style="--c:${FUEL[f][2]}"><i>${FUEL[f][0]}</i>${led(data[f].v ? String(Math.round(data[f].v)) : "---")}</button>`).join("")}</div>
         <div class="info"><div class="t">${esc(this._config.title)}</div><div class="n">${FUEL[this._sel][1]}</div>
           ${this._change(cur.valtozas)}
-          <div class="tank"><b>${cur.tele_tank ? `${num(cur.tele_tank)} Ft` : "–"}</b><span>tele tank, ${cur.tank} liter</span></div>
+          ${cars.length ? "" : `<div class="tank"><b>${cur.tele_tank ? `${num(cur.tele_tank)} Ft` : "–"}</b><span>tele tank, ${cur.tank} liter</span></div>`}
           <div class="date">${cur.datum ? `országos átlag, ${this._date(cur.datum)}` : ""}</div></div></div>
+      ${cars.length ? this._cars(cars) : ""}
       ${this._config.nav ? this._nav(data, fuels) : ""}
       ${this._config.countries && cur.orszagok?.length > 1 ? this._countries(cur) : ""}
       ${this._config.chart && nav.elozmeny?.length > 2 ? this._chart(nav) : ""}
@@ -67,6 +71,11 @@ class UzemanyagarCard extends HTMLElement {
     if (v == null) return '<div class="chg flat">heti változás a jövő héttől</div>';
     const r = Math.round(v);
     return `<div class="chg ${r > 0 ? "up" : r < 0 ? "down" : "flat"}"><ha-icon icon="mdi:${r > 0 ? "arrow-up-bold" : r < 0 ? "arrow-down-bold" : "equal"}"></ha-icon>${r ? `${signed(v)} Ft egy hét alatt` : "nem változott"}</div>`;
+  }
+
+  _cars(cars) {
+    return `<div class="sec cars"><h4>Teletankolás</h4>${cars.map((c) => `<div class="car"><i style="background:${FUEL[c.uzemanyag][2]}">${FUEL[c.uzemanyag][0]}</i>
+      <span class="an">${esc(c.auto)}</span><span class="al">${num(c.tank)} liter</span><b>${c.v ? `${num(c.v)} Ft` : "–"}</b></div>`).join("")}</div>`;
   }
 
   /* The only price that is announced in advance */
@@ -123,6 +132,10 @@ ha-card{overflow:hidden}
 .up{color:#e0523f}.down{color:#25a35a}
 .sec{padding:12px 16px 4px}h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--secondary-text-color)}
 .c{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:3px 0;color:var(--primary-text-color)}
+.cars{padding-bottom:10px;border-bottom:1px solid var(--divider-color)}
+.car{display:flex;align-items:center;gap:10px;font-size:14px;padding:4px 0;color:var(--primary-text-color)}
+.car i{font-style:normal;font-weight:800;font-size:12px;min-width:34px;text-align:center;border-radius:6px;padding:3px 0;color:#fff}
+.an{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.al{color:var(--secondary-text-color);font-size:12.5px}.car b{min-width:76px;text-align:right}
 .cn{width:102px;flex:none;overflow:hidden;text-overflow:ellipsis}.bar{flex:1}.bar i{display:block;height:9px;border-radius:5px;background:var(--secondary-text-color);opacity:.4}
 .home{font-weight:700}.home .bar i{background:var(--f);opacity:1}.cp{width:34px;text-align:right}.cd{width:38px;text-align:right;font-weight:600}
 .chart{width:100%;display:block}.chart text{font-size:10.5px;text-anchor:middle;fill:var(--secondary-text-color)}.chart .val{font-weight:700;font-size:12px;fill:var(--primary-text-color)}
